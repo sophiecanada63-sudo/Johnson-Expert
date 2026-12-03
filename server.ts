@@ -10,6 +10,12 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const PORT = 3000;
 
+const RECIPIENT_EMAILS = [
+  'info.johnson.expert@gmail.com',
+  'sophiecanada63@gmail.com',
+  'jrotimi887@gmail.com',
+];
+
 interface InquiryPayload {
   name?: string;
   email?: string;
@@ -32,6 +38,40 @@ function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
+async function forwardInquiryEmail(inquiry: StoredInquiry): Promise<boolean> {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return false;
+
+  try {
+    const response = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${apiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: 'Johnson Rotimi Agency <onboarding@resend.dev>',
+        to: RECIPIENT_EMAILS,
+        reply_to: inquiry.email,
+        subject: `New Project Inquiry [${inquiry.id}] — ${inquiry.service}`,
+        text: [
+          `Reference ID: ${inquiry.id}`,
+          `Name: ${inquiry.name}`,
+          `Client Email: ${inquiry.email}`,
+          `Service Required: ${inquiry.service}`,
+          `Submitted At: ${inquiry.submittedAt}`,
+          '',
+          'Project Details:',
+          inquiry.details,
+        ].join('\n'),
+      }),
+    });
+    return response.ok;
+  } catch {
+    return false;
+  }
+}
+
 async function createServer() {
   const app = express();
   app.use(express.json({ limit: '64kb' }));
@@ -40,7 +80,7 @@ async function createServer() {
     res.json({ ok: true });
   });
 
-  app.post('/api/inquiries', (req, res) => {
+  app.post('/api/inquiries', async (req, res) => {
     const body = (req.body ?? {}) as InquiryPayload;
     const name = typeof body.name === 'string' ? body.name.trim() : '';
     const email = typeof body.email === 'string' ? body.email.trim() : '';
@@ -63,7 +103,9 @@ async function createServer() {
     }
 
     if (details.length < 10 || details.length > 3000) {
-      res.status(400).json({ error: 'Please share a brief description of your project (at least 10 characters).' });
+      res.status(400).json({
+        error: 'Please share a brief description of your project (at least 10 characters).',
+      });
       return;
     }
 
@@ -101,11 +143,16 @@ async function createServer() {
       // Non-fatal if filesystem is read-only in a container environment
     }
 
+    const emailForwarded = await forwardInquiryEmail(inquiry);
+
     res.status(201).json({
       ok: true,
       inquiryId: inquiry.id,
       submittedAt: inquiry.submittedAt,
-      message: `Thank you, ${name}. Your inquiry has been received and logged for Johnson Rotimi.`,
+      emailForwarded,
+      message: emailForwarded
+        ? `Thank you, ${name}. Your inquiry has been sent directly to Johnson Rotimi's inbox.`
+        : `Thank you, ${name}. Your inquiry has been logged—use the buttons below to send it straight to Johnson's WhatsApp or Email for immediate response.`,
     });
   });
 

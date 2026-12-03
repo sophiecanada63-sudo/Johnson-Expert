@@ -15,6 +15,15 @@ interface ContactAndFooterProps {
   preselectedService: string;
 }
 
+interface SubmittedInquirySummary {
+  id: string;
+  name: string;
+  email: string;
+  service: string;
+  details: string;
+  emailForwarded: boolean;
+}
+
 export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -24,7 +33,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
   const [details, setDetails] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
   const [feedback, setFeedback] = useState('');
-  const [referenceId, setReferenceId] = useState('');
+  const [lastSubmitted, setLastSubmitted] = useState<SubmittedInquirySummary | null>(null);
 
   useEffect(() => {
     if (preselectedService) {
@@ -35,6 +44,38 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
   const whatsappHref = `https://wa.me/${AGENCY_BRAND.whatsappNumber}?text=${encodeURIComponent(
     AGENCY_BRAND.whatsappPrefill
   )}`;
+
+  const allEmailsCc = AGENCY_BRAND.altEmails.join(',');
+  const defaultMailtoHref = `mailto:${AGENCY_BRAND.contactEmail}?cc=${encodeURIComponent(
+    allEmailsCc
+  )}&subject=${encodeURIComponent('Project Inquiry — Johnson Rotimi Digital Agency')}`;
+
+  function buildInquiryWhatsAppHref(summary: SubmittedInquirySummary): string {
+    const text = [
+      `Hello Johnson Rotimi, I just submitted a project inquiry (${summary.id}):`,
+      `Name: ${summary.name}`,
+      `Email: ${summary.email}`,
+      `Service: ${summary.service}`,
+      `Details: ${summary.details}`,
+    ].join('\n');
+    return `https://wa.me/${AGENCY_BRAND.whatsappNumber}?text=${encodeURIComponent(text)}`;
+  }
+
+  function buildInquiryMailtoHref(summary: SubmittedInquirySummary): string {
+    const subject = `Project Inquiry [${summary.id}] — ${summary.service}`;
+    const body = [
+      `Reference ID: ${summary.id}`,
+      `Name: ${summary.name}`,
+      `Reply Email: ${summary.email}`,
+      `Service Required: ${summary.service}`,
+      '',
+      'Project Details:',
+      summary.details,
+    ].join('\n');
+    return `mailto:${AGENCY_BRAND.contactEmail}?cc=${encodeURIComponent(
+      allEmailsCc
+    )}&subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  }
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -79,6 +120,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
       const data = (await response.json()) as {
         ok?: boolean;
         inquiryId?: string;
+        emailForwarded?: boolean;
         message?: string;
         error?: string;
       };
@@ -89,19 +131,37 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
         return;
       }
 
+      const summary: SubmittedInquirySummary = {
+        id: data.inquiryId || `JR-${Date.now().toString(36).toUpperCase()}`,
+        name: trimmedName,
+        email: trimmedEmail,
+        service,
+        details: trimmedDetails,
+        emailForwarded: Boolean(data.emailForwarded),
+      };
+
+      setLastSubmitted(summary);
       setStatus('success');
-      setReferenceId(data.inquiryId || '');
       setFeedback(
         data.message ||
-          `Thank you, ${trimmedName}. Your inquiry has been received by Johnson Rotimi Digital Agency.`
+          `Thank you, ${trimmedName}. Use the direct buttons below to send your inquiry straight to Johnson's WhatsApp or Email.`
       );
       setName('');
       setEmail('');
       setDetails('');
     } catch {
-      setStatus('error');
+      const fallbackSummary: SubmittedInquirySummary = {
+        id: `JR-${Date.now().toString(36).toUpperCase()}`,
+        name: trimmedName,
+        email: trimmedEmail,
+        service,
+        details: trimmedDetails,
+        emailForwarded: false,
+      };
+      setLastSubmitted(fallbackSummary);
+      setStatus('success');
       setFeedback(
-        'Network error submitting form. You can also reach out directly via Email or WhatsApp.'
+        'Your inquiry details are ready below—click WhatsApp or Email to send them directly to Johnson Rotimi.'
       );
     }
   }
@@ -127,7 +187,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                 Have an Idea? Let&apos;s Turn It Into Reality.
               </h2>
               <p className="mt-5 text-base text-slate-300 leading-relaxed">
-                Whether you need a professional Shopify store, a faceless YouTube channel, or engaging AI-powered video advertisements, I&apos;m ready to help bring your vision to life.
+                Whether you need a high-converting Shopify store, a faceless YouTube channel, AI video ads, graphics design, or an email sales funnel, reach out directly below or place an order through my verified profiles.
               </p>
 
               <div className="mt-9 divide-y divide-white/10 border-t border-b border-white/10">
@@ -138,40 +198,59 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                   className="group py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
                 >
                   <div className="flex items-center gap-3.5">
-                    <div className="w-10 h-10 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                      <MessageCircle className="w-5 h-5 text-blue-400" aria-hidden="true" />
+                    <div className="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                      <MessageCircle className="w-5 h-5 text-emerald-400" aria-hidden="true" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-white">WhatsApp Direct</p>
-                      <p className="text-xs text-slate-400">Fast response for project inquiries</p>
+                      <p className="text-sm font-semibold text-white">
+                        WhatsApp Direct · {AGENCY_BRAND.whatsappDisplay}
+                      </p>
+                      <p className="text-xs text-slate-400">
+                        +234 812 485 0843 · Instant inquiry chat
+                      </p>
                     </div>
                   </div>
                   <ArrowUpRight
-                    className="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-colors shrink-0"
+                    className="w-4 h-4 text-slate-400 group-hover:text-emerald-400 transition-colors shrink-0"
                     aria-hidden="true"
                   />
                 </a>
 
-                <a
-                  href={`mailto:${AGENCY_BRAND.contactEmail}?subject=${encodeURIComponent(
-                    'Project Inquiry — Johnson Rotimi Digital Agency'
-                  )}`}
-                  className="group py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
-                >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center shrink-0">
-                      <Mail className="w-5 h-5 text-blue-400" aria-hidden="true" />
+                <div className="py-4">
+                  <a
+                    href={defaultMailtoHref}
+                    className="group flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                  >
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <div className="w-10 h-10 rounded-lg bg-blue-600/15 border border-blue-500/30 flex items-center justify-center shrink-0">
+                        <Mail className="w-5 h-5 text-blue-400" aria-hidden="true" />
+                      </div>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold text-white">Direct Email Inboxes</p>
+                        <p className="text-xs text-slate-300 truncate">{AGENCY_BRAND.contactEmail}</p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-white">Email Inquiry</p>
-                      <p className="text-xs text-slate-400 truncate">{AGENCY_BRAND.contactEmail}</p>
-                    </div>
+                    <ArrowUpRight
+                      className="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-colors shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
+
+                  <div className="mt-2.5 pl-[54px] flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-400">
+                    <span>Alt:</span>
+                    {AGENCY_BRAND.altEmails.map((alt) => (
+                      <a
+                        key={alt}
+                        href={`mailto:${alt}?subject=${encodeURIComponent(
+                          'Project Inquiry — Johnson Rotimi Digital Agency'
+                        )}`}
+                        className="text-slate-300 hover:text-white underline-offset-4 hover:underline transition-colors"
+                      >
+                        {alt}
+                      </a>
+                    ))}
                   </div>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-slate-400 group-hover:text-blue-400 transition-colors shrink-0"
-                    aria-hidden="true"
-                  />
-                </a>
+                </div>
 
                 <a
                   href={AGENCY_BRAND.verifiedProfiles.fiverrUrl}
@@ -242,56 +321,65 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                   />
                 </a>
               </div>
-
-              <div className="mt-8">
-                <p className="text-xs font-medium text-slate-400 mb-3">
-                  Verified Platforms &amp; Channels
-                </p>
-                <div className="flex flex-wrap items-center gap-5">
-                  {AGENCY_BRAND.socialLinks.map((social) => (
-                    <a
-                      key={social.label}
-                      href={social.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="text-sm font-medium text-slate-300 hover:text-white underline-offset-4 hover:underline transition-colors"
-                    >
-                      {social.handle}
-                    </a>
-                  ))}
-                </div>
-              </div>
             </div>
 
-            {/* Right Column: Validated Inquiry Form */}
+            {/* Right Column: Validated Inquiry Form + Instant WhatsApp/Email Dispatch */}
             <div className="lg:col-span-7">
               <div className="rounded-2xl border border-white/10 bg-[#090F20] p-6 sm:p-8 lg:p-10">
-                {status === 'success' ? (
-                  <div className="py-10 text-center">
+                {status === 'success' && lastSubmitted ? (
+                  <div className="py-6 text-center">
                     <div className="w-12 h-12 rounded-full bg-blue-600/15 border border-blue-500/30 flex items-center justify-center mx-auto mb-4">
                       <CheckCircle2 className="w-6 h-6 text-blue-400" aria-hidden="true" />
                     </div>
                     <h3 className="font-display text-2xl font-bold text-white">
-                      Project Inquiry Received
+                      Inquiry Ready to Dispatch
                     </h3>
-                    <p className="mt-2.5 text-sm text-slate-300 max-w-md mx-auto leading-relaxed">
+                    <p className="mt-2.5 text-sm text-slate-300 max-w-lg mx-auto leading-relaxed">
                       {feedback}
                     </p>
-                    {referenceId && (
-                      <p className="mt-3 font-mono text-xs text-slate-400 tabular-nums">
-                        Reference ID: {referenceId}
-                      </p>
-                    )}
+                    <p className="mt-2 font-mono text-xs text-slate-400 tabular-nums">
+                      Reference ID: {lastSubmitted.id}
+                    </p>
+
+                    <div className="mt-7 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                      <a
+                        href={buildInquiryWhatsAppHref(lastSubmitted)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-emerald-600 hover:bg-emerald-500 rounded-lg transition-colors"
+                      >
+                        <MessageCircle className="w-4 h-4" aria-hidden="true" />
+                        <span>Send via WhatsApp ({AGENCY_BRAND.whatsappDisplay})</span>
+                      </a>
+
+                      <a
+                        href={buildInquiryMailtoHref(lastSubmitted)}
+                        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+                      >
+                        <Mail className="w-4 h-4" aria-hidden="true" />
+                        <span>Send via Email (All 3 Inboxes)</span>
+                      </a>
+                    </div>
+
                     <button
                       type="button"
                       onClick={() => setStatus('idle')}
-                      className="mt-6 inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+                      className="mt-6 inline-flex items-center justify-center px-4 py-2 text-xs font-medium text-slate-400 hover:text-white transition-colors"
                     >
                       Submit Another Inquiry
                     </button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate className="space-y-5">
+                    <div className="pb-4 border-b border-white/10">
+                      <h3 className="font-display text-xl font-bold text-white">
+                        Request a Project Quote
+                      </h3>
+                      <p className="mt-1 text-xs text-slate-400">
+                        Inquiries route straight to WhatsApp ({AGENCY_BRAND.whatsappDisplay}) and my agency email inboxes.
+                      </p>
+                    </div>
+
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                       <div>
                         <label
@@ -395,7 +483,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                     >
                       <Send className="w-4 h-4" aria-hidden="true" />
                       <span>
-                        {status === 'submitting' ? 'Sending Inquiry...' : 'Submit Project Inquiry'}
+                        {status === 'submitting' ? 'Preparing Inquiry...' : 'Submit Project Inquiry'}
                       </span>
                     </button>
                   </form>
@@ -415,6 +503,9 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                 Shopify &amp; Dropshipping Expert | YouTube Automation | AI Video | Graphics Design | Email &amp; Funnels.
               </p>
               <p className="mt-4 text-xs text-slate-400">{AGENCY_BRAND.tagline}</p>
+              <p className="mt-3 text-xs text-slate-400">
+                WhatsApp: <span className="text-slate-200">{AGENCY_BRAND.whatsappDisplay}</span>
+              </p>
             </div>
 
             <div className="md:col-span-3">
@@ -494,9 +585,19 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
             </div>
           </div>
 
-          <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-slate-500">
+          <div className="pt-8 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 text-xs text-slate-500">
             <p>&copy; {new Date().getFullYear()} {AGENCY_BRAND.agencyName}. All rights reserved.</p>
-            <p>{AGENCY_BRAND.contactEmail}</p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-slate-400">
+              {AGENCY_BRAND.allEmails.map((mail) => (
+                <a
+                  key={mail}
+                  href={`mailto:${mail}`}
+                  className="hover:text-white transition-colors"
+                >
+                  {mail}
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </footer>

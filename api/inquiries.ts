@@ -15,11 +15,17 @@ interface InquiryBody {
   details?: string;
 }
 
+const RECIPIENT_EMAILS = [
+  'info.johnson.expert@gmail.com',
+  'sophiecanada63@gmail.com',
+  'jrotimi887@gmail.com',
+];
+
 function isValidEmail(email: string): boolean {
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 }
 
-export default function handler(req: VercelRequest, res: VercelResponse) {
+export default async function handler(req: VercelRequest, res: VercelResponse) {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;
@@ -65,11 +71,48 @@ export default function handler(req: VercelRequest, res: VercelResponse) {
   }
 
   const inquiryId = `JR-${Date.now().toString(36).toUpperCase()}`;
+  const submittedAt = new Date().toISOString();
+
+  let emailForwarded = false;
+  const apiKey = process.env.RESEND_API_KEY;
+  if (apiKey) {
+    try {
+      const resp = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from: 'Johnson Rotimi Agency <onboarding@resend.dev>',
+          to: RECIPIENT_EMAILS,
+          reply_to: email,
+          subject: `New Project Inquiry [${inquiryId}] — ${service}`,
+          text: [
+            `Reference ID: ${inquiryId}`,
+            `Name: ${name}`,
+            `Client Email: ${email}`,
+            `Service Required: ${service}`,
+            `Submitted At: ${submittedAt}`,
+            '',
+            'Project Details:',
+            details,
+          ].join('\n'),
+        }),
+      });
+      emailForwarded = resp.ok;
+    } catch {
+      emailForwarded = false;
+    }
+  }
 
   res.status(201).json({
     ok: true,
     inquiryId,
-    submittedAt: new Date().toISOString(),
-    message: `Thank you, ${name}. Your inquiry has been received for Johnson Rotimi.`,
+    submittedAt,
+    emailForwarded,
+    message: emailForwarded
+      ? `Thank you, ${name}. Your inquiry has been sent directly to Johnson Rotimi's inbox.`
+      : `Thank you, ${name}. Your inquiry has been logged—use the buttons below to send it straight to Johnson's WhatsApp or Email for immediate response.`,
   });
 }

@@ -83,9 +83,17 @@ export const AGENCY_BRAND = {
   positioning:
     'Shopify & Dropshipping | YouTube Automation | AI Video | Graphics Design | Email & Funnels',
   tagline: 'Building Digital Experiences. Creating Content. Growing Brands.',
-  founderPortrait: '/src/assets/images/founder_johnson_portrait_1796223778375.jpg',
+  founderPortrait: '/src/assets/images/johnson_rotimi_portrait_1796337915718.jpg',
+  heroShowcaseImage: '/src/assets/images/hero_agency_showcase_1796337179367.jpg',
   contactEmail: 'info.johnson.expert@gmail.com',
-  whatsappNumber: '2348000000000',
+  altEmails: ['sophiecanada63@gmail.com', 'jrotimi887@gmail.com'],
+  allEmails: [
+    'info.johnson.expert@gmail.com',
+    'sophiecanada63@gmail.com',
+    'jrotimi887@gmail.com',
+  ],
+  whatsappNumber: '2348124850843',
+  whatsappDisplay: '08124850843',
   whatsappPrefill:
     'Hello Johnson, I visited your portfolio and would like to discuss a project.',
   socialLinks: [
