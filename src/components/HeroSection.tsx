@@ -65,7 +65,7 @@ export function HeroSection() {
               </h1>
 
               <p className="mt-6 text-base sm:text-lg text-slate-300 leading-relaxed max-w-2xl">
-                I help businesses, entrepreneurs, and content creators turn ideas into powerful digital experiences through high-converting Shopify stores, faceless YouTube automation, and cinematic AI video production.
+                I help businesses, entrepreneurs, and content creators turn ideas into powerful digital experiences through high-converting Shopify &amp; dropshipping stores, faceless YouTube automation, AI video production, graphics design, and email sales funnels.
               </p>
 
               <div className="mt-9 flex flex-wrap items-center gap-4">
@@ -86,10 +86,45 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-slate-400">
-              <span className="text-slate-200 font-medium">{AGENCY_BRAND.agencyName}</span>
-              <span aria-hidden="true">/</span>
-              <span>{AGENCY_BRAND.tagline}</span>
+            <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-x-6 gap-y-3 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <span className="text-slate-200 font-medium">{AGENCY_BRAND.agencyName}</span>
+                <span aria-hidden="true">/</span>
+                <span>{AGENCY_BRAND.tagline}</span>
+              </div>
+
+              <div className="flex items-center gap-4 text-xs font-medium">
+                <a
+                  href={AGENCY_BRAND.verifiedProfiles.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap"
+                >
+                  YouTube Channel
+                </a>
+                <span aria-hidden="true" className="text-slate-600">
+                  ·
+                </span>
+                <a
+                  href={AGENCY_BRAND.verifiedProfiles.fiverrUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap"
+                >
+                  Order on Fiverr
+                </a>
+                <span aria-hidden="true" className="text-slate-600">
+                  ·
+                </span>
+                <a
+                  href={AGENCY_BRAND.verifiedProfiles.upworkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-slate-300 hover:text-white underline-offset-4 hover:underline transition-colors whitespace-nowrap"
+                >
+                  Hire on Upwork
+                </a>
+              </div>
             </div>
           </motion.div>
 
@@ -170,26 +205,40 @@ export function HeroSection() {
         </div>
 
         {/* Full-Width Editorial Index Bar */}
-        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="flex items-baseline gap-3">
+        <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+          <div className="flex items-baseline gap-2.5">
             <span className="font-mono text-xs text-blue-400 tabular-nums">01</span>
             <div>
-              <p className="text-sm font-semibold text-white">Shopify Solutions</p>
-              <p className="text-xs text-slate-400 mt-0.5">Store design, redesign &amp; conversion UX</p>
+              <p className="text-sm font-semibold text-white">Shopify &amp; Dropshipping</p>
+              <p className="text-xs text-slate-400 mt-0.5">Store design, SEO &amp; optimization</p>
             </div>
           </div>
-          <div className="flex items-baseline gap-3">
+          <div className="flex items-baseline gap-2.5">
             <span className="font-mono text-xs text-blue-400 tabular-nums">02</span>
             <div>
               <p className="text-sm font-semibold text-white">YouTube Automation</p>
-              <p className="text-xs text-slate-400 mt-0.5">Faceless storytelling, voiceovers &amp; editing</p>
+              <p className="text-xs text-slate-400 mt-0.5">Faceless storytelling &amp; editing</p>
             </div>
           </div>
-          <div className="flex items-baseline gap-3">
+          <div className="flex items-baseline gap-2.5">
             <span className="font-mono text-xs text-blue-400 tabular-nums">03</span>
             <div>
               <p className="text-sm font-semibold text-white">AI Video Production</p>
-              <p className="text-xs text-slate-400 mt-0.5">Cinematic ads, AI UGC &amp; brand films</p>
+              <p className="text-xs text-slate-400 mt-0.5">Commercials, AI UGC &amp; brand films</p>
+            </div>
+          </div>
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-xs text-blue-400 tabular-nums">04</span>
+            <div>
+              <p className="text-sm font-semibold text-white">Graphics Design</p>
+              <p className="text-xs text-slate-400 mt-0.5">Brand identity, packaging &amp; ads</p>
+            </div>
+          </div>
+          <div className="flex items-baseline gap-2.5">
+            <span className="font-mono text-xs text-blue-400 tabular-nums">05</span>
+            <div>
+              <p className="text-sm font-semibold text-white">Email &amp; Sales Funnels</p>
+              <p className="text-xs text-slate-400 mt-0.5">Lifecycle flows &amp; conversion pages</p>
             </div>
           </div>
         </div>

@@ -25,8 +25,8 @@ import {
   ShowcaseEditorModal,
 } from './components/Modals';
 
-const STORAGE_PROJECTS_KEY = 'jr_agency_portfolio_v2';
-const STORAGE_TESTIMONIALS_KEY = 'jr_agency_testimonials_v1';
+const STORAGE_PROJECTS_KEY = 'jr_agency_portfolio_v4';
+const STORAGE_TESTIMONIALS_KEY = 'jr_agency_testimonials_v2';
 
 function loadStored<T>(key: string, fallback: T): T {
   try {
@@ -55,7 +55,7 @@ export default function App() {
     tab: 'portfolio' | 'testimonials';
   }>({ open: false, tab: 'portfolio' });
   const [preselectedService, setPreselectedService] = useState(
-    'Shopify Store Design & Development'
+    'Shopify Store Design, SEO & Dropshipping'
   );
 
   useEffect(() => {
@@ -88,10 +88,11 @@ export default function App() {
 
   function handleInquireSimilar(category: ServiceCategory) {
     const map: Record<ServiceCategory, string> = {
-      'Shopify Websites': 'Shopify Store Design & Development',
+      'Shopify & Dropshipping': 'Shopify Store Design, SEO & Dropshipping',
       'YouTube Automation': 'Faceless YouTube Automation',
-      'AI Video Production': 'AI Video Production & Creative Advertising',
-      'Product Advertisements': 'Product Video Advertisements',
+      'AI Video & Ads': 'AI Video Production & Creative Advertising',
+      'Graphics Design': 'Graphics Design & Brand Identity',
+      'Email & Funnels': 'Email Marketing & Sales Funnels',
     };
     setPreselectedService(map[category]);
     setSelectedProject(null);
@@ -110,7 +111,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#060914] text-slate-50 flex flex-col">
+    <div className="min-h-screen bg-[#040710] text-slate-50 flex flex-col">
       <Navbar onNavigateContact={() => scrollToSection('contact')} />
 
       <main className="flex-1">

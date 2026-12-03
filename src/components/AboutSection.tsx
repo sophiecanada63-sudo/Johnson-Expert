@@ -6,10 +6,12 @@ interface AboutSectionProps {
 }
 
 const EXPERTISE_HIGHLIGHTS = [
-  'Shopify store design, redesign, and optimization.',
+  'Shopify store design, SEO, product optimization & dropshipping.',
   'Faceless YouTube channel automation and content production.',
   'AI-powered cinematic videos and product advertisements.',
-  'Digital branding and creative content solutions.',
+  'Graphics design, brand identity, packaging & thumbnails.',
+  'Email marketing automation & high-converting sales funnels.',
+  'Full-stack digital branding and creative growth systems.',
 ];
 
 export function AboutSection({ onOpenDossier }: AboutSectionProps) {
@@ -83,6 +85,40 @@ export function AboutSection({ onOpenDossier }: AboutSectionProps) {
                 className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-semibold text-[#091124] hover:text-blue-700 border border-slate-300 hover:border-blue-700 rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0"
               >
                 Explore Selected Work
+              </a>
+            </div>
+
+            <div className="mt-7 pt-5 border-t border-slate-200 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600">
+              <span className="text-slate-500">Verified Profiles:</span>
+              <a
+                href={AGENCY_BRAND.verifiedProfiles.youtubeUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#091124] hover:text-blue-700 underline-offset-4 hover:underline transition-colors"
+              >
+                YouTube Channel
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <a
+                href={AGENCY_BRAND.verifiedProfiles.fiverrUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#091124] hover:text-blue-700 underline-offset-4 hover:underline transition-colors"
+              >
+                Fiverr Profile
+              </a>
+              <span aria-hidden="true" className="text-slate-300">
+                ·
+              </span>
+              <a
+                href={AGENCY_BRAND.verifiedProfiles.upworkUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[#091124] hover:text-blue-700 underline-offset-4 hover:underline transition-colors"
+              >
+                Upwork Profile
               </a>
             </div>
           </div>

@@ -1,4 +1,4 @@
-import { ArrowUpRight, Pencil } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Pencil } from 'lucide-react';
 import type { PortfolioProject, ServiceCategory } from '../data/agencyData';
 import { ProjectVisual } from './ProjectVisual';
 
@@ -6,10 +6,11 @@ export type PortfolioFilter = 'All Projects' | ServiceCategory;
 
 export const PORTFOLIO_FILTERS: PortfolioFilter[] = [
   'All Projects',
-  'Shopify Websites',
+  'Shopify & Dropshipping',
   'YouTube Automation',
-  'AI Video Production',
-  'Product Advertisements',
+  'AI Video & Ads',
+  'Graphics Design',
+  'Email & Funnels',
 ];
 
 interface PortfolioSectionProps {
@@ -41,13 +42,13 @@ export function PortfolioSection({
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-blue-400 mb-3">
-              Selected Work
+              Selected Work &amp; Niche Proof
             </p>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold leading-[1.1] tracking-tight text-white headline-balance">
-              Showcase Across Storefronts, Channels &amp; AI Campaigns.
+              Showcase &amp; Proof Across Every Digital Niche.
             </h2>
             <p className="mt-4 text-base text-slate-300 leading-relaxed">
-              Curated showcase concepts ready for live client deployment. Filter by discipline or customize any project entry in place.
+              Browse store samples, SEO &amp; dropshipping setups, YouTube retention proofs, AI commercials, graphics systems, and email/funnel architectures—all editable in place.
             </p>
           </div>
 
@@ -61,7 +62,7 @@ export function PortfolioSection({
           </button>
         </div>
 
-        {/* Category Filter Tabs */}
+        {/* Category Filter Tabs covering all 5 Agency Niches */}
         <div
           role="tablist"
           aria-label="Filter portfolio projects by service category"
@@ -119,6 +120,7 @@ export function PortfolioSection({
                       category={project.category}
                       imageUrl={project.imageUrl}
                       imageAlt={project.imageAlt}
+                      videoUrl={project.videoUrl}
                       visualVariant={project.visualVariant}
                       className="transition-transform duration-300 group-hover:scale-[1.03]"
                     />
@@ -132,7 +134,7 @@ export function PortfolioSection({
                       {project.isSamplePlaceholder && (
                         <>
                           <span aria-hidden="true">·</span>
-                          <span>Editable Sample Concept</span>
+                          <span>Sample Concept</span>
                         </>
                       )}
                     </div>
@@ -145,7 +147,14 @@ export function PortfolioSection({
                       {project.shortDescription}
                     </p>
 
-                    <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                    {project.proofSummary && (
+                      <div className="mt-4 pt-3 border-t border-white/10 flex items-center gap-2 text-xs text-emerald-300">
+                        <CheckCircle2 className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                        <span className="truncate">{project.proofSummary}</span>
+                      </div>
+                    )}
+
+                    <div className="mt-4 pt-4 border-t border-white/10 flex items-center justify-between gap-4">
                       <span className="text-xs text-slate-400 truncate">{project.clientType}</span>
                       <button
                         type="button"
@@ -155,7 +164,7 @@ export function PortfolioSection({
                         }}
                         className="inline-flex items-center gap-1.5 text-sm font-semibold text-white group-hover:text-blue-400 transition-colors whitespace-nowrap shrink-0"
                       >
-                        <span>View Project</span>
+                        <span>View Proof</span>
                         <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                       </button>
                     </div>

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, ExternalLink, Plus, RotateCcw, Trash2, X } from 'lucide-react';
+import { Check, CheckCircle2, ExternalLink, Plus, RotateCcw, Trash2, X } from 'lucide-react';
 import {
   AGENCY_BRAND,
   type ClientTestimonial,
@@ -54,7 +54,9 @@ export function ProjectModal({ project, onClose, onInquireSimilar }: ProjectModa
             category={project.category}
             imageUrl={project.imageUrl}
             imageAlt={project.imageAlt}
+            videoUrl={project.videoUrl}
             visualVariant={project.visualVariant}
+            isModal
           />
         </div>
 
@@ -74,6 +76,13 @@ export function ProjectModal({ project, onClose, onInquireSimilar }: ProjectModa
           <p className="mt-4 text-sm sm:text-base text-slate-300 leading-relaxed">
             {project.fullBrief}
           </p>
+
+          {project.proofSummary && (
+            <div className="mt-4 flex items-center gap-2 text-xs font-medium text-emerald-300">
+              <CheckCircle2 className="w-4 h-4 shrink-0" aria-hidden="true" />
+              <span>{project.proofSummary}</span>
+            </div>
+          )}
 
           <div className="mt-6 pt-5 border-t border-slate-800/80">
             <p className="text-xs font-semibold text-white mb-3">Key Deliverables</p>
@@ -101,7 +110,7 @@ export function ProjectModal({ project, onClose, onInquireSimilar }: ProjectModa
             ) : (
               <span className="text-xs text-slate-400">
                 {project.isSamplePlaceholder
-                  ? 'Editable sample case study — replace with client URL anytime.'
+                  ? 'Editable sample proof — replace with client URL anytime.'
                   : 'Delivered client project'}
               </span>
             )}
@@ -172,62 +181,91 @@ export function FounderDossierModal({
 
         <div className="mt-6 space-y-4 text-sm sm:text-base text-slate-300 leading-relaxed">
           <p>
-            Johnson Rotimi founded {AGENCY_BRAND.agencyName} to bridge three high-leverage growth pillars that modern brands rarely find under one roof: conversion-engineered e-commerce storefronts, automated faceless YouTube media pipelines, and studio-grade AI video advertising.
+            Johnson Rotimi founded {AGENCY_BRAND.agencyName} to unite five complementary growth pillars under one studio: conversion-engineered Shopify &amp; dropshipping storefronts, automated faceless YouTube channels, AI video production, cohesive graphics design, and email marketing sales funnels.
           </p>
           <p>
-            Instead of treating web design, video production, and brand storytelling as disconnected silos, every engagement is built as an integrated system—from first ad impression to final Shopify checkout.
+            Instead of stitching together disconnected freelancers, every engagement is built as an integrated system—from brand identity and storefront SEO to video ad hooks and automated email retention.
           </p>
         </div>
 
         <div className="mt-7 grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-800/80">
           <div className="rounded-xl border border-slate-800 bg-[#060914] p-4">
             <p className="text-xs font-mono text-blue-400 mb-1">01 · COMMERCE</p>
-            <p className="text-sm font-semibold text-white">Shopify Architecture</p>
+            <p className="text-sm font-semibold text-white">Shopify &amp; SEO</p>
             <p className="mt-1 text-xs text-slate-400">
-              Online Store 2.0, custom sections, speed tuning, and conversion UX.
+              Store design, dropshipping workflows, product SEO, and conversion UX.
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#060914] p-4">
-            <p className="text-xs font-mono text-blue-400 mb-1">02 · CONTENT</p>
-            <p className="text-sm font-semibold text-white">YouTube Systems</p>
+            <p className="text-xs font-mono text-blue-400 mb-1">02 · MEDIA &amp; DESIGN</p>
+            <p className="text-sm font-semibold text-white">YouTube, AI &amp; Graphics</p>
             <p className="mt-1 text-xs text-slate-400">
-              Research, retention scripts, AI voice synthesis, and documentary editing.
+              Faceless channels, AI commercials, logos, packaging, and thumbnails.
             </p>
           </div>
           <div className="rounded-xl border border-slate-800 bg-[#060914] p-4">
-            <p className="text-xs font-mono text-blue-400 mb-1">03 · CREATIVE</p>
-            <p className="text-sm font-semibold text-white">AI Video Ads</p>
+            <p className="text-xs font-mono text-blue-400 mb-1">03 · RETENTION</p>
+            <p className="text-sm font-semibold text-white">Email &amp; Funnels</p>
             <p className="mt-1 text-xs text-slate-400">
-              Product commercials, AI UGC hooks, and multi-format social ads.
+              Klaviyo lifecycle flows, abandoned cart recovery, and sales funnels.
             </p>
           </div>
         </div>
 
-        <div className="mt-8 flex items-center justify-end gap-3">
-          <button
-            type="button"
-            onClick={onClose}
-            className="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white transition-colors"
-          >
-            Close
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              onClose();
-              onStartProject();
-            }}
-            className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
-          >
-            Start a Conversation
-          </button>
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-slate-800/80">
+          <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+            <a
+              href={AGENCY_BRAND.verifiedProfiles.youtubeUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-white underline-offset-4 hover:underline"
+            >
+              YouTube Channel
+            </a>
+            <a
+              href={AGENCY_BRAND.verifiedProfiles.fiverrUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-white underline-offset-4 hover:underline"
+            >
+              Order on Fiverr
+            </a>
+            <a
+              href={AGENCY_BRAND.verifiedProfiles.upworkUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-slate-300 hover:text-white underline-offset-4 hover:underline"
+            >
+              Hire on Upwork
+            </a>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              onClick={onClose}
+              className="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white transition-colors"
+            >
+              Close
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                onClose();
+                onStartProject();
+              }}
+              className="px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-lg transition-colors"
+            >
+              Start a Conversation
+            </button>
+          </div>
         </div>
       </div>
     </div>
   );
 }
 
-/* 3. Showcase Editor Modal (Editable Portfolio & Testimonials) */
+/* 3. Showcase Editor Modal (Editable Portfolio & Google Reviews) */
 interface ShowcaseEditorModalProps {
   isOpen: boolean;
   initialTab: 'portfolio' | 'testimonials';
@@ -251,10 +289,12 @@ export function ShowcaseEditorModal({
 }: ShowcaseEditorModalProps) {
   const [activeTab, setActiveTab] = useState<'portfolio' | 'testimonials'>(initialTab);
   const [newTitle, setNewTitle] = useState('');
-  const [newCategory, setNewCategory] = useState<ServiceCategory>('Shopify Websites');
+  const [newCategory, setNewCategory] = useState<ServiceCategory>('Shopify & Dropshipping');
   const [newDescription, setNewDescription] = useState('');
+  const [newProofSummary, setNewProofSummary] = useState('');
   const [newClientType, setNewClientType] = useState('');
   const [newImageUrl, setNewImageUrl] = useState('');
+  const [newVideoUrl, setNewVideoUrl] = useState('');
   const [newLiveUrl, setNewLiveUrl] = useState('');
 
   useEffect(() => {
@@ -282,10 +322,12 @@ export function ShowcaseEditorModal({
       category: newCategory,
       shortDescription: newDescription.trim(),
       fullBrief: newDescription.trim(),
-      deliverables: ['Custom Creative Strategy', 'End-to-End Production', 'Quality Assurance'],
+      deliverables: ['Custom Strategy', 'Production & Implementation', 'Quality Assurance'],
+      proofSummary: newProofSummary.trim() || 'Delivered Client Result',
       clientType: newClientType.trim() || 'Client Project',
       timeline: 'Delivered',
       imageUrl: newImageUrl.trim() || undefined,
+      videoUrl: newVideoUrl.trim() || undefined,
       liveUrl: newLiveUrl.trim() || undefined,
       isSamplePlaceholder: false,
     };
@@ -293,8 +335,10 @@ export function ShowcaseEditorModal({
     onSaveProjects([item, ...projects]);
     setNewTitle('');
     setNewDescription('');
+    setNewProofSummary('');
     setNewClientType('');
     setNewImageUrl('');
+    setNewVideoUrl('');
     setNewLiveUrl('');
   }
 
@@ -324,10 +368,10 @@ export function ShowcaseEditorModal({
         <div className="p-5 sm:p-6 border-b border-slate-800 flex items-center justify-between gap-4">
           <div>
             <h3 id="showcase-editor-title" className="font-display text-xl font-bold text-white">
-              Manage Showcase Content
+              Manage Showcase &amp; Google Reviews
             </h3>
             <p className="text-xs text-slate-400 mt-0.5">
-              Changes save automatically in your browser so you can preview real projects and reviews.
+              Changes save automatically in your browser so you can replace samples with live client work and Google reviews.
             </p>
           </div>
           <button
@@ -350,7 +394,7 @@ export function ShowcaseEditorModal({
                 activeTab === 'portfolio' ? 'bg-blue-600 text-white' : 'text-slate-300 hover:text-white'
               }`}
             >
-              Portfolio Projects ({projects.length})
+              Portfolio &amp; Proof ({projects.length})
             </button>
             <button
               type="button"
@@ -361,7 +405,7 @@ export function ShowcaseEditorModal({
                   : 'text-slate-300 hover:text-white'
               }`}
             >
-              Testimonials ({testimonials.length})
+              Google Reviews ({testimonials.length})
             </button>
           </div>
 
@@ -375,7 +419,6 @@ export function ShowcaseEditorModal({
           </button>
         </div>
 
-        {/* Scrollable Content */}
         <div className="p-5 sm:p-6 overflow-y-auto space-y-6 flex-1">
           {activeTab === 'portfolio' ? (
             <>
@@ -383,7 +426,7 @@ export function ShowcaseEditorModal({
                 onSubmit={handleAddProject}
                 className="rounded-xl border border-slate-800 bg-[#060914] p-4 sm:p-5 space-y-3.5"
               >
-                <p className="text-xs font-semibold text-white">Add New Client Project</p>
+                <p className="text-xs font-semibold text-white">Add New Project / Niche Proof</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <input
                     type="text"
@@ -398,10 +441,11 @@ export function ShowcaseEditorModal({
                     onChange={(e) => setNewCategory(e.target.value as ServiceCategory)}
                     className="px-3.5 py-2.5 text-xs text-white bg-[#0B1120] border border-slate-800 rounded-lg"
                   >
-                    <option value="Shopify Websites">Shopify Websites</option>
+                    <option value="Shopify & Dropshipping">Shopify &amp; Dropshipping</option>
                     <option value="YouTube Automation">YouTube Automation</option>
-                    <option value="AI Video Production">AI Video Production</option>
-                    <option value="Product Advertisements">Product Advertisements</option>
+                    <option value="AI Video & Ads">AI Video &amp; Ads</option>
+                    <option value="Graphics Design">Graphics Design</option>
+                    <option value="Email & Funnels">Email &amp; Funnels</option>
                   </select>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -409,22 +453,38 @@ export function ShowcaseEditorModal({
                     type="text"
                     value={newClientType}
                     onChange={(e) => setNewClientType(e.target.value)}
-                    placeholder="Client / industry (e.g. Beauty Brand)"
+                    placeholder="Client / industry"
                     className="px-3.5 py-2.5 text-xs text-white placeholder-slate-500 bg-[#0B1120] border border-slate-800 rounded-lg"
                   />
                   <input
-                    type="url"
-                    value={newLiveUrl}
-                    onChange={(e) => setNewLiveUrl(e.target.value)}
-                    placeholder="Live project URL (optional)"
+                    type="text"
+                    value={newProofSummary}
+                    onChange={(e) => setNewProofSummary(e.target.value)}
+                    placeholder="Proof summary (e.g. 95 Mobile Speed · +32% CVR)"
+                    className="px-3.5 py-2.5 text-xs text-white placeholder-slate-500 bg-[#0B1120] border border-slate-800 rounded-lg"
+                  />
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <input
+                    type="text"
+                    value={newImageUrl}
+                    onChange={(e) => setNewImageUrl(e.target.value)}
+                    placeholder="Thumbnail image URL (optional)"
+                    className="px-3.5 py-2.5 text-xs text-white placeholder-slate-500 bg-[#0B1120] border border-slate-800 rounded-lg"
+                  />
+                  <input
+                    type="text"
+                    value={newVideoUrl}
+                    onChange={(e) => setNewVideoUrl(e.target.value)}
+                    placeholder="Video MP4 URL (optional)"
                     className="px-3.5 py-2.5 text-xs text-white placeholder-slate-500 bg-[#0B1120] border border-slate-800 rounded-lg"
                   />
                 </div>
                 <input
-                  type="text"
-                  value={newImageUrl}
-                  onChange={(e) => setNewImageUrl(e.target.value)}
-                  placeholder="Thumbnail image URL (optional)"
+                  type="url"
+                  value={newLiveUrl}
+                  onChange={(e) => setNewLiveUrl(e.target.value)}
+                  placeholder="Live project URL (optional)"
                   className="w-full px-3.5 py-2.5 text-xs text-white placeholder-slate-500 bg-[#0B1120] border border-slate-800 rounded-lg"
                 />
                 <textarea
@@ -432,7 +492,7 @@ export function ShowcaseEditorModal({
                   required
                   value={newDescription}
                   onChange={(e) => setNewDescription(e.target.value)}
-                  placeholder="Short project description and results..."
+                  placeholder="Short project description and deliverables..."
                   className="w-full px-3.5 py-2.5 text-xs text-white placeholder-slate-500 bg-[#0B1120] border border-slate-800 rounded-lg"
                 />
                 <button
@@ -482,7 +542,7 @@ export function ShowcaseEditorModal({
                             }
                             className="accent-blue-600"
                           />
-                          <span>Mark as sample placeholder</span>
+                          <span>Mark as sample concept</span>
                         </label>
                       </div>
                     </div>
@@ -505,19 +565,26 @@ export function ShowcaseEditorModal({
                   key={t.id}
                   className="rounded-xl border border-slate-800 bg-[#060914] p-4 space-y-3"
                 >
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     <input
                       type="text"
                       value={t.clientName}
                       onChange={(e) => handleUpdateTestimonial(t.id, 'clientName', e.target.value)}
-                      placeholder="Client name"
+                      placeholder="Reviewer name"
                       className="px-3 py-2 text-xs text-white bg-[#0B1120] border border-slate-800 rounded-lg"
                     />
                     <input
                       type="text"
-                      value={t.clientRole}
-                      onChange={(e) => handleUpdateTestimonial(t.id, 'clientRole', e.target.value)}
-                      placeholder="Role / Company"
+                      value={t.reviewerMeta}
+                      onChange={(e) => handleUpdateTestimonial(t.id, 'reviewerMeta', e.target.value)}
+                      placeholder="e.g. Local Guide · 14 reviews"
+                      className="px-3 py-2 text-xs text-white bg-[#0B1120] border border-slate-800 rounded-lg"
+                    />
+                    <input
+                      type="text"
+                      value={t.timeAgo}
+                      onChange={(e) => handleUpdateTestimonial(t.id, 'timeAgo', e.target.value)}
+                      placeholder="e.g. 2 weeks ago"
                       className="px-3 py-2 text-xs text-white bg-[#0B1120] border border-slate-800 rounded-lg"
                     />
                   </div>
@@ -536,7 +603,7 @@ export function ShowcaseEditorModal({
                       }
                       className="accent-blue-600"
                     />
-                    <span>Display as editable sample placeholder</span>
+                    <span>Show &ldquo;Sample review template&rdquo; footer label</span>
                   </label>
                 </div>
               ))}

@@ -1,5 +1,14 @@
 import { useState, useEffect, type FormEvent } from 'react';
-import { ArrowUpRight, CheckCircle2, Mail, MessageCircle, Send } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Briefcase,
+  CheckCircle2,
+  Mail,
+  MessageCircle,
+  Send,
+  ShoppingBag,
+  Youtube,
+} from 'lucide-react';
 import { AGENCY_BRAND } from '../data/agencyData';
 
 interface ContactAndFooterProps {
@@ -10,7 +19,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [service, setService] = useState(
-    preselectedService || 'Shopify Store Design & Development'
+    preselectedService || 'Shopify Store Design, SEO & Dropshipping'
   );
   const [details, setDetails] = useState('');
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -163,10 +172,81 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                     aria-hidden="true"
                   />
                 </a>
+
+                <a
+                  href={AGENCY_BRAND.verifiedProfiles.fiverrUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                      <ShoppingBag className="w-5 h-5 text-emerald-400" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Order on Fiverr</p>
+                      <p className="text-xs text-slate-400">
+                        Secure gig ordering &amp; verified marketplace profile
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-slate-400 group-hover:text-emerald-400 transition-colors shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={AGENCY_BRAND.verifiedProfiles.upworkUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-lg bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
+                      <Briefcase className="w-5 h-5 text-emerald-400" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">Hire on Upwork</p>
+                      <p className="text-xs text-slate-400">
+                        Verified Upwork freelancer &amp; contract milestones
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-slate-400 group-hover:text-emerald-400 transition-colors shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
+
+                <a
+                  href={AGENCY_BRAND.verifiedProfiles.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group py-4 flex items-center justify-between gap-4 hover:bg-white/[0.02] transition-colors"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="w-10 h-10 rounded-lg bg-rose-500/15 border border-rose-500/30 flex items-center justify-center shrink-0">
+                      <Youtube className="w-5 h-5 text-rose-400" aria-hidden="true" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-white">YouTube Channel</p>
+                      <p className="text-xs text-slate-400">
+                        Explore videos &amp; channel production work
+                      </p>
+                    </div>
+                  </div>
+                  <ArrowUpRight
+                    className="w-4 h-4 text-slate-400 group-hover:text-rose-400 transition-colors shrink-0"
+                    aria-hidden="true"
+                  />
+                </a>
               </div>
 
               <div className="mt-8">
-                <p className="text-xs font-medium text-slate-400 mb-3">Social Channels</p>
+                <p className="text-xs font-medium text-slate-400 mb-3">
+                  Verified Platforms &amp; Channels
+                </p>
                 <div className="flex flex-wrap items-center gap-5">
                   {AGENCY_BRAND.socialLinks.map((social) => (
                     <a
@@ -263,8 +343,8 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                         onChange={(e) => setService(e.target.value)}
                         className="w-full px-4 py-3 text-sm text-white bg-[#040710] border border-white/12 rounded-lg focus:border-blue-500 focus:outline-none transition-colors"
                       >
-                        <option value="Shopify Store Design & Development">
-                          Shopify Store Design &amp; Development
+                        <option value="Shopify Store Design, SEO & Dropshipping">
+                          Shopify Store Design, SEO &amp; Dropshipping
                         </option>
                         <option value="Faceless YouTube Automation">
                           Faceless YouTube Automation
@@ -272,8 +352,11 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                         <option value="AI Video Production & Creative Advertising">
                           AI Video Production &amp; Creative Advertising
                         </option>
-                        <option value="Product Video Advertisements">
-                          Product Video Advertisements
+                        <option value="Graphics Design & Brand Identity">
+                          Graphics Design &amp; Brand Identity
+                        </option>
+                        <option value="Email Marketing & Sales Funnels">
+                          Email Marketing &amp; Sales Funnels
                         </option>
                         <option value="Full Digital Brand Package">
                           Full Digital Brand Package
@@ -329,7 +412,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
             <div className="md:col-span-5">
               <p className="font-display text-xl font-bold text-white">{AGENCY_BRAND.founder}</p>
               <p className="mt-1.5 text-sm text-slate-300">
-                Shopify Expert | YouTube Automation Specialist | AI Video Creator.
+                Shopify &amp; Dropshipping Expert | YouTube Automation | AI Video | Graphics Design | Email &amp; Funnels.
               </p>
               <p className="mt-4 text-xs text-slate-400">{AGENCY_BRAND.tagline}</p>
             </div>
@@ -370,7 +453,7 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
               <ul className="space-y-2 text-sm text-slate-400">
                 <li>
                   <a href="#services" className="hover:text-white transition-colors">
-                    Shopify Store Design &amp; Development
+                    Shopify Design, SEO &amp; Dropshipping
                   </a>
                 </li>
                 <li>
@@ -381,6 +464,16 @@ export function ContactAndFooter({ preselectedService }: ContactAndFooterProps) 
                 <li>
                   <a href="#services" className="hover:text-white transition-colors">
                     AI Video Production &amp; Ads
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Graphics Design &amp; Brand Identity
+                  </a>
+                </li>
+                <li>
+                  <a href="#services" className="hover:text-white transition-colors">
+                    Email Marketing &amp; Sales Funnels
                   </a>
                 </li>
                 <li className="pt-2 flex flex-wrap gap-4">
